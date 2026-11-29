@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obelisco Connect | Portal de Clientes B2B & Gestão de SLA Obelisco Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #131318;
+      --card-2: #1a1a22;
+      --border: #27272a;
+      --gold: #facc15;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      background: #111116;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span.pill {
+      background: var(--gold);
+      color: #09090b;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+    .role-tabs {
+      display: flex;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 6px;
+    }
+    .role-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-tab.active {
+      background: var(--gold);
+      color: #09090b;
+      font-weight: 900;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .login-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--gold);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .progress-track {
+      height: 8px;
+      background: #27272a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #facc15, #10b981);
+      width: 38%;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+    @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .panel h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #d4d4d8;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #09090b;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      text-transform: uppercase;
+    }
+    .ticket-list {
+      display: grid;
+      gap: 12px;
+    }
+    .ticket-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .badge.sla { background: rgba(250, 204, 21, 0.15); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.35); }
+    .badge.ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge.crit { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="./index.html" class="brand">
+      <span>OBELISCO CONNECT</span>
+      <span class="pill">PORTAL B2B & SLA</span>
+    </a>
+
+    <div class="role-tabs">
+      <button type="button" id="tabCliente" class="role-tab active" onclick="switchView('cliente')">👤 Área do Cliente</button>
+      <button type="button" id="tabAdmin" class="role-tab" onclick="switchView('admin')">🛠️ Equipa / Admin + Qualificador IA</button>
+    </div>
+
+    <a href="./index.html" style="color:var(--gold); font-size:13px; font-weight:700; text-decoration:none;">← Voltar para Landing Page (/obeliscocare)</a>
+  </header>
+
+  <main class="container">
+    <!-- CLIENT VIEW -->
+    <div id="viewCliente">
+      <div class="login-bar">
+        <div>
+          <div style="font-size:12px; color:var(--muted); font-weight:700;">CONTA SUBSCRITORA OBELISCO CARE</div>
+          <div id="clientHeaderName" style="font-size:18px; font-weight:900; color:#fff;">Grupo Restauração & Edifícios Lisboa Lda</div>
+          <div id="clientHeaderEmail" style="font-size:13px; color:var(--gold);">operacoes@empresa-lisboa.pt • Grande Lisboa (Deslocação Incluída)</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="badge ok">● Subscrição Ativa</span>
+          <span class="badge sla" id="clientSlaBadge">SLA Prioritário: até 8h úteis</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Plano Subscrito</div>
+          <div class="kpi-value" id="kpiPlanName">Obelisco Care Total</div>
+          <div class="kpi-sub" id="kpiPlanPrice">1.290 €/mês (+ IVA) • 15% desc. horas extra</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bolsa de Horas Técnicas (Mês Atual)</div>
+          <div class="kpi-value"><span id="kpiHoursUsed">4.5h</span> / <span id="kpiHoursTotal">12h</span></div>
+          <div class="progress-track"><div class="progress-fill" id="kpiHoursBar"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Próxima Visita Preventiva</div>
+          <div class="kpi-value">24 Nov • 09:30</div>
+          <div class="kpi-sub">Inspeção Termográfica + Quadros + ITED</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tempo Médio de Resposta SLA</div>
+          <div class="kpi-value" style="color:#34d399;">2h 15m</div>
+          <div class="kpi-sub">100% dentro do SLA contratado</div>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div>
+          <div class="panel">
+            <h3>
+              <span>🚨 Abrir Chamado Prioritário (Triagem IA)</span>
+              <span class="badge sla">Atendimento Garantido</span>
+            </h3>
+            <form onsubmit="createPriorityTicket(event)">
+              <div class="form-group">
+                <label>Sistema Afetado</label>
+                <select id="tk_system">
+                  <option value="Quadro Elétrico / Disjuntores">⚡ Quadro Elétrico / Disjuntores a disparar</option>
+                  <option value="Iluminação / Emergência">💡 Iluminação Comercial / Blocos de Emergência</option>
+                  <option value="ITED / Redes / Telecomunicações">🌐 Telecomunicações ITED / Rack de Rede</option>
+                  <option value="CCTV / Intrusão / Controlo de Acesso">📹 CCTV / Alarme de Intrusão / Vídeo-Porteiro</option>
+                  <option value="Carregador Veículo Elétrico (EV)">🔌 Carregador de Veículo Elétrico (Wallbox)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nível de Impacto na Operação</label>
+                <select id="tk_urgency">
+                  <option value="Crítica (Operação Parada - Acionar SLA Máximo)">🔴 Crítica — Operação/Frio/Servidor Parado</option>
+                  <option value="Alta (Falha Parcial / Risco de Sobrecarga)">🟡 Alta — Falha Parcial ou Aquecimento no Quadro</option>
+                  <option value="Preventiva / Melhoria Programada">🟢 Preventiva — Melhoria Técnica ou Agendamento</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Descrição rápida do sintoma ou local (ex.: Piso 1, Cozinha, Garagem)</label>
+                <textarea id="tk_desc" rows="3" required placeholder="Descreva o que aconteceu para a equipa técnica levar o material exato..."></textarea>
+              </div>
+              <button type="submit" class="btn-gold">⚡ Despachar Equipa Técnica Agora</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Histórico de Intervenções & Chamados</h3>
+            <div class="ticket-list" id="clientTicketList">
+              <div class="ticket-item">
+                <div>
+                  <div style="font-weight:800; font-size:14.5px;">#OC-104 • Visita Preventiva Trimestral + Termografia</div>
+                  <div style="font-size:12.5px; color:var(--muted);">Quadro Geral + Iluminação de Emergência • 2.5h deduzidas da bolsa mensal</div>
+                </div>
+                <span class="badge ok">Concluído</span>
+              </div>
+              <div class="ticket-item">
+                <div>
+                  <div style="font-weight:800; font-size:14.5px;">#OC-098 • Balanceamento de Fases e Substituição Diferencial</div>
+                  <div style="font-size:12.5px; color:var(--muted);">Resposta em 1h40m • 2.0h deduzidas da bolsa mensal</div>
+                </div>
+                <span class="badge ok">Concluído</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3>📋 Relatórios Técnicos (DGEG / ITED / Seguros)</h3>
+            <div class="ticket-list">
+              <div class="ticket-item">
+                <div>
+                  <div style="font-weight:800; font-size:14px;">Relatório Técnico Mensal — Outubro/Novembro</div>
+                  <div style="font-size:12px; color:var(--muted);">Termografia infravermelhos, teste de diferenciais e terras</div>
+                </div>
+                <span class="badge sla">PDF Auditável</span>
+              </div>
+              <div class="ticket-item">
+                <div>
+                  <div style="font-weight:800; font-size:14px;">Checklist Conformidade Iluminação de Emergência</div>
+                  <div style="font-size:12px; color:var(--muted);">Aprovado sem não-conformidades</div>
+                </div>
+                <span class="badge ok">Em Dia</span>
+              </div>
+              <div class="ticket-item">
+                <div>
+                  <div style="font-weight:800; font-size:14px;">Inventário de Quadros & Certificação ITED</div>
+                  <div style="font-size:12px; color:var(--muted);">Mapeamento completo de circuitos da unidade</div>
+                </div>
+                <span class="badge ok">Verificado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>📞 Linha Direta Prioritária</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
+              Como subscritor <strong>Obelisco Care</strong>, o seu contacto ignora a fila geral e aciona diretamente o técnico de piquete na Grande Lisboa.
+            </p>
+            <a href="https://wa.me/351911132401?text=Ol%C3%A1%20Equipa%20Obelisco%20Care!%20Estou%20no%20Portal%20Obelisco%20Connect%20e%20preciso%20de%20apoio%20priorit%C3%A1rio." target="_blank" rel="noopener" class="btn-gold" style="display:block; text-align:center; text-decoration:none; background:#22c55e; color:#052e16;">
+              📲 WhatsApp Prioritário (+351 911 132 401)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN & AI QUALIFIER VIEW -->
+    <div id="viewAdmin" style="display:none;">
+      <div class="main-grid">
+        <div class="panel">
+          <h3>
+            <span>🤖 Simulador / Motor de Qualificação B2B (Assistente IA)</span>
+            <span class="badge sla">qualifier-engine.js</span>
+          </h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">
+            Teste o motor determinístico que classifica leads empresariais na Grande Lisboa e recomenda automaticamente o plano <strong>Essencial (349€)</strong>, <strong>Preventivo (699€)</strong> ou <strong>Total (1.290€)</strong>:
+          </p>
+
+          <div class="form-group">
+            <label>Setor de Atividade</label>
+            <select id="adm_sector" onchange="runEnginePreview()">
+              <option value="restauracao">Restauração / Frio / Supermercado</option>
+              <option value="clinica">Clínica Médica / Dentária / Laboratório</option>
+              <option value="escritorio">Escritório / Retalho / PME</option>
+              <option value="condominio">Condomínio / Edifício / Hotelaria</option>
+              <option value="industria">Operação Crítica / Logística / Data Center</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Escala da Instalação</label>
+            <select id="adm_scale" onchange="runEnginePreview()">
+              <option value="small">Pequena (1 quadro / até 150m²)</option>
+              <option value="medium" selected>Média (2-4 quadros / edifício médio)</option>
+              <option value="large">Grande (5+ quadros / multi-fração)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Histórico de Incidentes</label>
+            <select id="adm_history" onchange="runEnginePreview()">
+              <option value="low">Baixo (Apenas prevenção)</option>
+              <option value="med" selected>Médio (Disjuntores a disparar / sobrecarga)</option>
+              <option value="high">Alto (Paragens críticas recorrentes)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Custo de Paragem (€/hora)</label>
+            <input type="number" id="adm_hourly" value="250" oninput="runEnginePreview()">
+          </div>
+
+          <div id="admEngineOutput" style="background:var(--card-2); border:1.5px solid var(--gold); border-radius:12px; padding:16px; margin-top:14px;">
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📥 Últimas Subscrições & Leads Capturados na LP</h3>
+          <div id="adminLeadsContainer" class="ticket-list">
+            <div class="ticket-item">
+              <div>
+                <div style="font-weight:800; font-size:14px;">Condomínio Edifício Atlântico (Cascais)</div>
+                <div style="font-size:12.5px; color:var(--muted);">Plano Total (1.290€/mês) • SLA 8h úteis • 12h/mês</div>
+              </div>
+              <span class="badge ok">Ativo</span>
+            </div>
+            <div class="ticket-item">
+              <div>
+                <div style="font-weight:800; font-size:14px;">Clínica Médica Marquês (Lisboa)</div>
+                <div style="font-size:12.5px; color:var(--muted);">Plano Preventivo (699€/mês) • SLA 24h úteis • 6h/mês</div>
+              </div>
+              <span class="badge ok">Ativo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./qualifier-engine.js"></script>
+  <script>
+    function switchView(view) {
+      document.getElementById('viewCliente').style.display = view === 'cliente' ? 'block' : 'none';
+      document.getElementById('viewAdmin').style.display = view === 'admin' ? 'block' : 'none';
+      document.getElementById('tabCliente').classList.toggle('active', view === 'cliente');
+      document.getElementById('tabAdmin').classList.toggle('active', view === 'admin');
+      if (view === 'admin') runEnginePreview();
+    }
+
+    function createPriorityTicket(e) {
+      e.preventDefault();
+      var sys = document.getElementById('tk_system').value;
+      var urg = document.getElementById('tk_urgency').value;
+      var desc = document.getElementById('tk_desc').value;
+
+      var list = document.getElementById('clientTicketList');
+      var item = document.createElement('div');
+      item.className = 'ticket-item';
+      item.innerHTML = '<div><div style="font-weight:800; font-size:14.5px;">#OC-109 • ' + sys + '</div><div style="font-size:12.5px; color:var(--muted);">' + urg + ' — ' + desc + '</div></div><span class="badge crit">SLA Acionado</span>';
+      list.prepend(item);
+      document.getElementById('tk_desc').value = '';
+    }
+
+    function runEnginePreview() {
+      if (!window.ObeliscoQualifier) return;
+      var res = window.ObeliscoQualifier.evaluateLead({
+        sector: document.getElementById('adm_sector').value,
+        scale: document.getElementById('adm_scale').value,
+        incidentHistory: document.getElementById('adm_history').value,
+        systemsCount: 3,
+        hourlyDowntimeCost: Number(document.getElementById('adm_hourly').value || 250),
+        expectedUnprotectedHours: 12
+      });
+      document.getElementById('admEngineOutput').innerHTML =
+        '<div style="font-size:12px; color:var(--gold); font-weight:800;">SCORE DE CRITICIDADE: ' + res.criticalityScore + '/100 (' + res.riskLevel + ')</div>' +
+        '<div style="font-size:18px; font-weight:900; margin:6px 0;">Recomendação: Obelisco Care ' + res.recommendedTier + ' (' + res.plan.monthlyEur + '€/mês)</div>' +
+        '<div style="font-size:13px; color:#d4d4d8;">• Prejuízo estimado de 1 falha sem cobertura: <strong>' + res.singleIncidentLossEur.toLocaleString('pt-PT') + ' €</strong><br>• Economia líquida anual estimada (ROI): <strong>' + res.netAnnualRoiEur.toLocaleString('pt-PT') + ' €/ano</strong><br>• SLA: até ' + res.plan.slaHours + 'h úteis | ' + res.plan.includedHours + 'h técnicas/mês</div>';
+    }
+
+    // Load subscriber from LP localStorage if available
+    (function syncFromLp() {
+      try {
+        var raw = localStorage.getItem('obelisco_care_subscriber');
+        if (!raw) return;
+        var sub = JSON.parse(raw);
+        if (sub && sub.company) {
+          document.getElementById('clientHeaderName').textContent = sub.company + ' (' + sub.name + ')';
+          document.getElementById('clientHeaderEmail').textContent = sub.email + ' • ' + sub.phone;
+          document.getElementById('kpiPlanName').textContent = 'Obelisco Care ' + sub.tier;
+          document.getElementById('kpiPlanPrice').textContent = sub.summary;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
