@@ -731,20 +731,16 @@
     .gate-error.show { display: block; }
     .btn-unlock-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
     .micro-trust { font-size: 12px; color: var(--text-muted); text-align: center; }
-    .gate-divider {
-      display: flex; align-items: center; gap: 10px; margin: 12px 0 4px;
-      font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;
+    .gate-locked-preview {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: rgba(250, 204, 21, 0.08); border: 1px dashed rgba(250, 204, 21, 0.45);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
     }
-    .gate-divider::before, .gate-divider::after {
-      content: ""; flex: 1; height: 1px; background: var(--border);
-    }
+    .gate-locked-title { font-size: 13px; font-weight: 700; color: var(--gold); }
+    .gate-locked-sub { font-size: 12px; color: var(--text-muted); }
+    .gate-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .gate-grid-2 { grid-template-columns: 1fr; } }
     .header-actions { display: flex; align-items: center; gap: 8px; }
-    .header-link {
-      font-size: 12.5px; font-weight: 600; color: var(--text-muted); text-decoration: none;
-      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.15s ease;
-    }
-    .header-link:hover { color: var(--gold); border-color: rgba(250, 204, 21, 0.5); }
-    @media (max-width: 680px) { .header-link { display: none; } }
   </style>
   <!-- Meta Pixel Code (DOMOS-ObeliscoLabs) -->
   <script>
@@ -770,15 +766,14 @@
 <body>
   <header>
     <div class="header-inner">
-      <a class="brand" href="./planos.html">
+      <div class="brand">
         <div class="brand-mark">OR</div>
         <div>
           <div class="brand-title">OBELISCOCARE</div>
           <div class="brand-sub">Grande Lisboa · Continuidade Técnica</div>
         </div>
-      </a>
+      </div>
       <div class="header-actions">
-        <a class="header-link" href="./planos.html">Ver Planos</a>
         <span class="badge-pill">Auditoria Técnica · 45s</span>
       </div>
     </div>
@@ -1014,9 +1009,9 @@
 
         <!-- STEP 6: LEAD GATE -->
         <div id="step-6" class="step-pane hidden">
-          <div class="step-kicker">06 · Desbloquear Relatório Completo</div>
-          <h2 class="step-title">O seu Relatório de Risco e Plano ObeliscoCare estão prontos</h2>
-          <p class="step-desc">Indique o seu contacto para desbloquear de imediato o Índice de Risco (0–100), o prejuízo estimado por paragem e o plano ideal para o seu espaço.</p>
+          <div class="step-kicker">06 · Dados Pessoais para Libertar o Valor</div>
+          <h2 class="step-title">O seu Diagnóstico e o Valor do Plano Ideal estão prontos</h2>
+          <p class="step-desc">Preencha os seus dados pessoais abaixo para libertar de imediato o valor mensal do plano recomendado, o Índice de Risco (0–100) e o relatório técnico completo.</p>
 
           <div class="gate-badges">
             <span class="gate-badge">✓ Índice de Risco calculado</span>
@@ -1024,19 +1019,28 @@
             <span class="gate-badge">✓ Plano SLA selecionado</span>
           </div>
 
+          <div class="gate-locked-preview">
+            <span class="gate-locked-title">🔒 Valor do Plano Recomendado: ••• €/mês (+ IVA)</span>
+            <span class="gate-locked-sub">Preencha os dados abaixo para desbloquear agora</span>
+          </div>
+
           <div class="gate-panel">
-            <div class="lead-grid" style="margin-top: 0;">
+            <div class="lead-grid gate-grid-2" style="margin-top: 0;">
               <div class="field">
-                <label for="gateName">O seu nome *</label>
-                <input type="text" id="gateName" autocomplete="name" placeholder="Ex.: João Silva" />
+                <label for="gateName">O seu nome completo *</label>
+                <input type="text" id="gateName" autocomplete="name" required placeholder="Ex.: João Silva" />
+              </div>
+              <div class="field">
+                <label for="gatePhone">Telemóvel / WhatsApp *</label>
+                <input type="tel" id="gatePhone" autocomplete="tel" required placeholder="Ex.: 912 345 678" />
+              </div>
+              <div class="field">
+                <label for="gateEmail">E-mail *</label>
+                <input type="email" id="gateEmail" autocomplete="email" required placeholder="Ex.: joao@empresa.pt" />
               </div>
               <div class="field">
                 <label for="gateCompany">Empresa, Condomínio ou Espaço</label>
                 <input type="text" id="gateCompany" autocomplete="organization" placeholder="Ex.: Restaurante Maré Viva / Moradia" />
-              </div>
-              <div class="field">
-                <label for="gatePhone">Telemóvel / WhatsApp *</label>
-                <input type="tel" id="gatePhone" autocomplete="tel" placeholder="Ex.: 912 345 678" />
               </div>
             </div>
 
@@ -1044,13 +1048,9 @@
 
             <div class="btn-unlock-wrap">
               <button type="button" class="btn btn-primary" id="btnUnlock" style="width: 100%; padding: 14px 20px; font-size: 15px;">
-                Desbloquear Relatório + Plano Ideal →
+                Libertar Valor do Plano e Ver Relatório →
               </button>
-              <div class="micro-trust">Relatório imediato no ecrã · Zero spam · Cobertura Grande Lisboa</div>
-              <div class="gate-divider">ou</div>
-              <a id="btnGateWhatsapp" class="btn btn-whatsapp" href="https://wa.me/351911132401" target="_blank" rel="noopener" style="width: 100%; margin-top: 6px; padding: 13px 18px; font-size: 14.5px; text-align: center;">
-                Prefere falar já? Enviar Diagnóstico Direto no WhatsApp →
-              </a>
+              <div class="micro-trust">🔒 Libertação imediata no ecrã após preenchimento · Zero spam · Grande Lisboa</div>
             </div>
           </div>
         </div>
@@ -1121,18 +1121,22 @@
       <div class="lead-box">
         <div style="font-weight: 700; font-size: 15px;">Ative o seu plano ou agende a avaliação técnica em Lisboa</div>
         <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Os seus dados já estão preenchidos abaixo. Envie o relatório completo no WhatsApp ou consulte os detalhes dos planos.</div>
-        <div class="lead-grid">
+        <div class="lead-grid gate-grid-2">
           <div class="field">
             <label for="leadName">O seu nome</label>
             <input type="text" id="leadName" placeholder="Ex.: João Silva" />
           </div>
           <div class="field">
-            <label for="leadCompany">Empresa / Espaço</label>
-            <input type="text" id="leadCompany" placeholder="Ex.: Restaurante Maré Viva" />
-          </div>
-          <div class="field">
             <label for="leadPhone">Telefone</label>
             <input type="tel" id="leadPhone" placeholder="Ex.: 912 345 678" />
+          </div>
+          <div class="field">
+            <label for="leadEmail">E-mail</label>
+            <input type="email" id="leadEmail" placeholder="Ex.: joao@empresa.pt" />
+          </div>
+          <div class="field">
+            <label for="leadCompany">Empresa / Espaço</label>
+            <input type="text" id="leadCompany" placeholder="Ex.: Restaurante Maré Viva" />
           </div>
         </div>
 
@@ -1149,9 +1153,7 @@
   </main>
 
   <footer>
-    <span>Obelisco Radical · ObeliscoCare</span>
-    <a href="./planos.html">Planos & Preços</a>
-    <a href="./connect.html">Portal Obelisco Connect</a>
+    <span>Obelisco Radical · ObeliscoCare · Grande Lisboa</span>
   </footer>
 
   <script>
@@ -1279,13 +1281,14 @@
       const gateName = document.getElementById('gateName');
       const gateCompany = document.getElementById('gateCompany');
       const gatePhone = document.getElementById('gatePhone');
+      const gateEmail = document.getElementById('gateEmail');
       const gateError = document.getElementById('gateError');
       const btnUnlock = document.getElementById('btnUnlock');
-      const btnGateWhatsapp = document.getElementById('btnGateWhatsapp');
 
       const leadName = document.getElementById('leadName');
       const leadCompany = document.getElementById('leadCompany');
       const leadPhone = document.getElementById('leadPhone');
+      const leadEmail = document.getElementById('leadEmail');
       const ctaWhatsapp = document.getElementById('ctaWhatsapp');
       const ctaCheckout = document.getElementById('ctaCheckout');
 
@@ -1338,7 +1341,6 @@
               angulo: angulo
             });
           }
-          updateStep6WhatsAppLink();
         } else {
           btnNext.classList.remove('hidden');
           btnNext.textContent = state.step === 5 ? 'Gerar Relatório →' : 'Continuar →';
@@ -1362,7 +1364,7 @@
         };
       }
 
-      function buildWhatsappMessage({ name, company, phone, score, loss, plan }) {
+      function buildWhatsappMessage({ name, company, phone, email, score, loss, plan }) {
         const priceLabel = state.billing === 'mensal' ? `${plan.monthly}/mês + IVA` : `${plan.annual}/ano + IVA (-2 meses)`;
         const originTag = utmContent || (angulo !== 'padrao' ? angulo : '');
         return [
@@ -1370,6 +1372,7 @@
           company ? `• Empresa/Espaço: ${company}` : null,
           name ? `• Responsável: ${name}` : null,
           phone ? `• Telefone: ${phone}` : null,
+          email ? `• E-mail: ${email}` : null,
           state.sector ? `• Setor: ${state.sector}${state.concelho ? ' (' + state.concelho + ')' : ''}` : null,
           `• Índice de Risco: ${score}/100`,
           `• Prejuízo est. 1 paragem (4h): ${formatEur(loss)}`,
@@ -1380,22 +1383,8 @@
         ].filter(Boolean).join('\n');
       }
 
-      function updateStep6WhatsAppLink() {
-        if (!btnGateWhatsapp) return;
-        const ctx = buildDiagnosticContext();
-        const msg = buildWhatsappMessage({
-          name: gateName.value.trim(),
-          company: gateCompany.value.trim(),
-          phone: gatePhone.value.trim(),
-          score: ctx.score,
-          loss: ctx.loss,
-          plan: PLANS[ctx.recKey]
-        });
-        btnGateWhatsapp.href = 'https://wa.me/351911132401?text=' + encodeURIComponent(msg);
-      }
-
       function sendLeadToEmail(origem, info) {
-        const sig = [origem, info.nome, info.telefone, info.plano_recomendado].join('|');
+        const sig = [origem, info.nome, info.telefone, info.email, info.plano_recomendado].join('|');
         if (sig === lastEmailSignature && info.origem_forcar !== true) return;
         lastEmailSignature = sig;
 
@@ -1407,6 +1396,7 @@
           nome: info.nome || 'Não preenchido',
           empresa: info.empresa || 'Não preenchida',
           telefone: info.telefone || 'Não preenchido',
+          email: info.email || 'Não preenchido',
           setor: info.setor || state.sector || 'Não indicado',
           concelho: info.concelho || state.concelho || 'Grande Lisboa',
           sintomas: info.sintomas,
@@ -1422,6 +1412,7 @@
           utm_content: utmContent || '-',
           data_hora: new Date().toISOString()
         };
+        if (info.email) payload._replyto = info.email;
 
         try {
           localStorage.setItem('obeliscocare_last_lead', JSON.stringify(payload));
@@ -1526,72 +1517,16 @@
         }
       });
 
-      [gateName, gateCompany, gatePhone].forEach(inp => {
-        inp.addEventListener('input', () => updateStep6WhatsAppLink());
-      });
-
-      if (btnGateWhatsapp) {
-        btnGateWhatsapp.addEventListener('click', () => {
-          updateStep6WhatsAppLink();
-          const ctx = buildDiagnosticContext();
-          const val = PLANS[ctx.recKey].monthlyNum;
-          const name = gateName.value.trim();
-          const company = gateCompany.value.trim();
-          const phone = gatePhone.value.trim();
-
-          trackStd('Contact', {
-            content_name: 'ObeliscoCare WhatsApp Passo 6 - ' + PLANS[ctx.recKey].name,
-            content_category: state.sector,
-            value: val,
-            currency: 'EUR'
-          }, 'contact_gate');
-
-          if (!pixelFlags.lead) {
-            pixelFlags.lead = true;
-            trackStd('Lead', {
-              content_name: 'ObeliscoCare WhatsApp Direto Passo 6',
-              content_category: state.sector,
-              value: val,
-              currency: 'EUR',
-              predicted_ltv: val * 6
-            }, 'lead');
-          }
-
-          if (!pixelFlags.completeReg) {
-            pixelFlags.completeReg = true;
-            trackStd('CompleteRegistration', {
-              content_name: 'WhatsApp Direto ObeliscoCare',
-              content_category: state.sector,
-              value: val,
-              currency: 'EUR'
-            }, 'cr');
-          }
-
-          if (name.length >= 2 || phone.replace(/\D/g, '').length >= 6) {
-            sendLeadToEmail('WhatsApp Direto Passo 6', {
-              nome: name,
-              empresa: company,
-              telefone: phone,
-              setor: state.sector,
-              concelho: state.concelho,
-              sintomas: ctx.symptomsText,
-              indice_risco: ctx.score,
-              prejuizo_paragem_4h: ctx.loss,
-              plano_recomendado: PLANS[ctx.recKey].name,
-              valor_mensal_eur: val
-            });
-          }
-        });
-      }
-
       btnUnlock.addEventListener('click', () => {
         const name = gateName.value.trim();
         const company = gateCompany.value.trim();
         const phone = gatePhone.value.trim();
+        const email = gateEmail.value.trim();
         const digits = phone.replace(/\D/g, '');
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
         if (name.length < 2) {
-          gateError.textContent = 'Por favor, indique o seu nome para gerar o relatório.';
+          gateError.textContent = 'Por favor, indique o seu nome completo para libertar o valor do plano.';
           gateError.classList.add('show');
           gateName.focus();
           return;
@@ -1602,11 +1537,18 @@
           gatePhone.focus();
           return;
         }
+        if (!emailValid) {
+          gateError.textContent = 'Por favor, indique um endereço de e-mail válido.';
+          gateError.classList.add('show');
+          gateEmail.focus();
+          return;
+        }
         gateError.classList.remove('show');
 
         leadName.value = name;
         leadCompany.value = company;
         leadPhone.value = phone;
+        leadEmail.value = email;
 
         const ctx = buildDiagnosticContext();
         const val = PLANS[ctx.recKey].monthlyNum;
@@ -1615,6 +1557,7 @@
           nome: name,
           empresa: company,
           telefone: phone,
+          email: email,
           setor: state.sector,
           concelho: state.concelho,
           sintomas: ctx.symptomsText,
@@ -1673,6 +1616,7 @@
           name: leadName.value.trim(),
           company: leadCompany.value.trim(),
           phone: leadPhone.value.trim(),
+          email: leadEmail.value.trim(),
           score,
           loss,
           plan
@@ -1783,7 +1727,7 @@
           };
         });
 
-        [leadName, leadCompany, leadPhone].forEach(inp => {
+        [leadName, leadCompany, leadPhone, leadEmail].forEach(inp => {
           inp.oninput = () => updateCTAs(score, loss);
         });
 
@@ -1793,6 +1737,7 @@
             nome: leadName.value.trim(),
             empresa: leadCompany.value.trim(),
             telefone: leadPhone.value.trim(),
+            email: leadEmail.value.trim(),
             setor: state.sector,
             concelho: state.concelho,
             sintomas: ctx.symptomsText,
