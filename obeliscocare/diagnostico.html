@@ -852,10 +852,10 @@
 
         <!-- STEP 2 -->
         <div id="step-2" class="step-pane hidden">
-          <div class="step-kicker">02 · Checklist de Sintomas Atuais</div>
-          <h2 class="step-title">Que sinais já observou nos últimos 12 meses?</h2>
-          <p class="step-desc">Pode selecionar vários itens. Estes pontos serão incluídos no seu relatório técnico final.</p>
-          <div class="options-grid cols-1" data-step="2">
+          <div class="step-kicker" id="step2Kicker">02 · Checklist de Sintomas Atuais</div>
+          <h2 class="step-title" id="step2Title">Que sinais já observou nos últimos 12 meses?</h2>
+          <p class="step-desc" id="step2Desc">Pode selecionar vários itens. Estes pontos serão incluídos no seu relatório técnico final.</p>
+          <div class="options-grid cols-1" id="step2Tech" data-step="2">
             <button type="button" class="opt-btn checkbox-style" data-symptom="Quadro elétrico com disparos, aquecimento ou sem identificação" data-points="14">
               <div>
                 <span class="opt-title">Disjuntores a disparar, aquecimento no quadro ou falta de etiquetagem</span>
@@ -884,10 +884,10 @@
               </div>
               <span class="opt-indicator">✓</span>
             </button>
-            <button type="button" class="opt-btn checkbox-style" data-symptom="Ausência de contrato SLA prioritário em caso de avaria urgente" data-points="12">
+            <button type="button" class="opt-btn checkbox-style" data-symptom="Ausência de contrato SLA prioritário em caso de paragem não planeada" data-points="12">
               <div>
-                <span class="opt-title">Sem equipa dedicada nem SLA garantido para emergências</span>
-                <span class="opt-sub">Dependência de piquetes avulsos com tempos e custos imprevisíveis</span>
+                <span class="opt-title">Sem equipa dedicada nem plano preventivo contratado</span>
+                <span class="opt-sub">Dependência de atendimentos avulsos com prazos e custos imprevisíveis</span>
               </div>
               <span class="opt-indicator">✓</span>
             </button>
@@ -899,14 +899,51 @@
               <span class="opt-indicator">✓</span>
             </button>
           </div>
+          <div class="options-grid cols-1 hidden" id="step2Generic" data-step="2-generic">
+            <button type="button" class="opt-btn checkbox-style" data-system="Quadros & Instalações Elétricas" data-points="10">
+              <div>
+                <span class="opt-title">Quadros & Instalações Elétricas</span>
+                <span class="opt-sub">Revisões periódicas, inspeção térmica e proteções diferenciais</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn checkbox-style" data-system="Redes Estruturadas & ITED" data-points="8">
+              <div>
+                <span class="opt-title">Redes Estruturadas & ITED</span>
+                <span class="opt-sub">Bastidores, pontos de rede, fibra e certificação técnica</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn checkbox-style" data-system="CCTV, Intrusão & Controlo de Acessos" data-points="8">
+              <div>
+                <span class="opt-title">CCTV, Intrusão & Controlo de Acessos</span>
+                <span class="opt-sub">Verificação preventiva de câmaras, gravadores, alarmes e acessos</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn checkbox-style" data-system="Iluminação Técnica & Carregamento VE" data-points="8">
+              <div>
+                <span class="opt-title">Iluminação Técnica & Carregamento VE</span>
+                <span class="opt-sub">Iluminação interior/exterior, sinalética e postos de carregamento</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn checkbox-style" data-system="Manutenção preventiva global do espaço" data-points="12">
+              <div>
+                <span class="opt-title">Manutenção preventiva global do espaço</span>
+                <span class="opt-sub">Acompanhamento técnico programado para toda a instalação</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+          </div>
         </div>
 
         <!-- STEP 3 -->
         <div id="step-3" class="step-pane hidden">
-          <div class="step-kicker">03 · Tempo Máximo de Resposta (SLA)</div>
-          <h2 class="step-title">Quanto tempo pode aguardar por assistência em falha grave?</h2>
-          <p class="step-desc">A janela máxima tolerável determina diretamente o nível de prioridade contratual necessário.</p>
-          <div class="options-grid cols-1" data-step="3">
+          <div class="step-kicker" id="step3Kicker">03 · Tempo Máximo de Resposta (SLA)</div>
+          <h2 class="step-title" id="step3Title">Quanto tempo pode aguardar por assistência técnica?</h2>
+          <p class="step-desc" id="step3Desc">A janela máxima tolerável determina diretamente o nível de prioridade contratual necessário.</p>
+          <div class="options-grid cols-1" id="step3Tech" data-step="3">
             <button type="button" class="opt-btn" data-sla="48h" data-rec="essencial" data-points="8">
               <div>
                 <span class="opt-title">Até 48h úteis</span>
@@ -923,8 +960,38 @@
             </button>
             <button type="button" class="opt-btn" data-sla="8h" data-rec="total" data-points="20">
               <div>
-                <span class="opt-title">Prioridade crítica até 8h úteis</span>
+                <span class="opt-title">Prioridade máxima até 8h úteis</span>
                 <span class="opt-sub">Cada hora parada gera perda imediata de produção, stock ou clientes</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+          </div>
+          <div class="options-grid cols-1 hidden" id="step3Generic" data-step="3-generic">
+            <button type="button" class="opt-btn" data-goal="Prevenir avarias antes que aconteçam" data-points="10">
+              <div>
+                <span class="opt-title">Prevenir avarias antes que aconteçam</span>
+                <span class="opt-sub">Visitas programadas ao longo do ano e tranquilidade operacional</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn" data-goal="Ter custo mensal fixo e previsível" data-points="12">
+              <div>
+                <span class="opt-title">Ter custo mensal fixo e previsível</span>
+                <span class="opt-sub">Sem orçamentos surpresa nem deslocações cobradas à parte na Grande Lisboa</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn" data-goal="Relatórios técnicos e conformidade em dia" data-points="14">
+              <div>
+                <span class="opt-title">Relatórios técnicos e conformidade em dia</span>
+                <span class="opt-sub">Histórico técnico documentado para administração, auditorias e seguros</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn" data-goal="Centralizar tudo num único parceiro certificado" data-points="16">
+              <div>
+                <span class="opt-title">Centralizar tudo num único parceiro certificado</span>
+                <span class="opt-sub">Eletricidade, ITED, CCTV, intrusão e VE com uma só equipa dedicada</span>
               </div>
               <span class="opt-indicator">✓</span>
             </button>
@@ -933,10 +1000,10 @@
 
         <!-- STEP 4 -->
         <div id="step-4" class="step-pane hidden">
-          <div class="step-kicker">04 · Impacto Financeiro da Paragem</div>
-          <h2 class="step-title">Qual é o prejuízo aproximado por cada hora de operação parada?</h2>
-          <p class="step-desc">Deslize para indicar o valor/hora (inclui faturação perdida, equipa parada e quebras). Base da simulação: paragem média de 4h + deslocação urgente 350 €.</p>
-          <div class="slider-panel">
+          <div class="step-kicker" id="step4Kicker">04 · Impacto Financeiro da Paragem</div>
+          <h2 class="step-title" id="step4Title">Qual é o prejuízo aproximado por cada hora de operação parada?</h2>
+          <p class="step-desc" id="step4Desc">Deslize para indicar o valor/hora (inclui faturação perdida, equipa parada e quebras). Base da simulação: paragem não planeada (4h + mobilização técnica).</p>
+          <div class="slider-panel" id="step4Tech">
             <div class="slider-value-row">
               <div class="slider-amount" id="hourlyDisplay">360 €/h</div>
               <div class="slider-preview">Impacto estimado em 1 paragem (4h): <strong id="outagePreview">1.790 €</strong></div>
@@ -953,6 +1020,29 @@
               <button type="button" class="preset-chip" data-preset="640">640 €/h</button>
               <button type="button" class="preset-chip" data-preset="1000">1.000 €/h</button>
             </div>
+          </div>
+          <div class="options-grid cols-1 hidden" id="step4Generic" data-step="4-generic">
+            <button type="button" class="opt-btn" data-size="Espaço pequeno ou médio" data-hours="3h/mês" data-rec="essencial" data-sla="48h" data-points="10">
+              <div>
+                <span class="opt-title">Espaço pequeno ou médio (bolsa até 3h/mês)</span>
+                <span class="opt-sub">2 visitas preventivas/ano · acompanhamento programado · SLA 48h úteis</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn" data-size="Operação regular / vários equipamentos" data-hours="6h/mês" data-rec="preventivo" data-sla="24h" data-points="16">
+              <div>
+                <span class="opt-title">Operação regular / vários equipamentos (bolsa até 6h/mês)</span>
+                <span class="opt-sub">Visitas preventivas programadas + bolsa de 6h/mês · SLA 24h úteis</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
+            <button type="button" class="opt-btn" data-size="Estrutura exigente / múltiplos sistemas" data-hours="12h/mês" data-rec="total" data-sla="8h" data-points="22">
+              <div>
+                <span class="opt-title">Estrutura exigente / múltiplos sistemas (bolsa até 12h/mês)</span>
+                <span class="opt-sub">8 visitas preventivas/ano + relatórios mensais · prioridade 8h úteis</span>
+              </div>
+              <span class="opt-indicator">✓</span>
+            </button>
           </div>
         </div>
 
@@ -1014,9 +1104,9 @@
           <p class="step-desc">Preencha os seus dados pessoais abaixo para libertar de imediato o valor mensal do plano recomendado, o Índice de Risco (0–100) e o relatório técnico completo.</p>
 
           <div class="gate-badges">
-            <span class="gate-badge">✓ Índice de Risco calculado</span>
-            <span class="gate-badge">✓ Estimativa de paragem pronta</span>
-            <span class="gate-badge">✓ Plano SLA selecionado</span>
+            <span class="gate-badge" id="gateBadge1">✓ Perfil avaliado</span>
+            <span class="gate-badge" id="gateBadge2">✓ Plano calculado</span>
+            <span class="gate-badge" id="gateBadge3">✓ SLA selecionado</span>
           </div>
 
           <div class="gate-locked-preview">
@@ -1084,14 +1174,14 @@
 
       <div class="kpis-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Índice de Risco</div>
+          <div class="kpi-label" id="kpiRiskLabel">Índice de Risco</div>
           <div class="kpi-val" id="kpiRisk">—</div>
           <div class="kpi-sub" id="kpiRiskSub">Criticidade operacional</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Prejuízo Est. de 1 Paragem</div>
+          <div class="kpi-label" id="kpiLossLabel">Prejuízo Est. de 1 Paragem</div>
           <div class="kpi-val" style="color: var(--error);" id="kpiLoss">—</div>
-          <div class="kpi-sub" id="kpiLossSub">4h paragem + urgência 350 €</div>
+          <div class="kpi-sub" id="kpiLossSub">Paragem não planeada (4h)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Custo Diário do Plano</div>
@@ -1101,7 +1191,7 @@
       </div>
 
       <div class="findings-box" id="findingsBox">
-        <div class="findings-title">Pontos de Atenção Detetados</div>
+        <div class="findings-title" id="findingsTitle">Pontos de Atenção Detetados</div>
         <ul class="findings-list" id="findingsList"></ul>
       </div>
 
@@ -1160,6 +1250,7 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const angulo = params.get('angulo') || 'padrao';
+      const isGenericMode = !['custo_paragem_b2b', 'quadro_antes_depois', 'urgencia_disjuntor'].includes(angulo);
       const utmSource = params.get('utm_source') || '';
       const utmMedium = params.get('utm_medium') || '';
       const utmCampaign = params.get('utm_campaign') || '';
@@ -1183,16 +1274,44 @@
           desc: 'Calcule o prejuízo de uma avaria sem SLA e descubra o plano ideal para blindar a sua operação.'
         },
         condominios_b2b: {
-          kicker: '01 · Gestão Predial & Empresas',
-          title: 'Diagnóstico Técnico para Condomínios e Empresas (Grande Lisboa)',
-          desc: 'Centralize Eletricidade, ITED, CCTV e EV num único parceiro com relatórios periódicos e SLA garantido.'
+          kicker: '01 · Perfil do Espaço',
+          title: 'Que tipo de espaço pretende proteger com manutenção preventiva?',
+          desc: 'Responda a 5 perguntas rápidas (30s) para calcularmos o plano ObeliscoCare ideal para o seu espaço na Grande Lisboa.'
         }
       };
 
-      if (ANGLES[angulo]) {
+      if (isGenericMode) {
+        document.getElementById('heroKicker').textContent = '01 · Perfil do Espaço';
+        document.getElementById('heroTitle').textContent = 'Que tipo de espaço pretende proteger com manutenção preventiva?';
+        document.getElementById('heroDesc').textContent = 'Responda a 5 perguntas rápidas (30s) para calcularmos o plano ObeliscoCare ideal para o seu espaço na Grande Lisboa.';
+      } else if (ANGLES[angulo]) {
         document.getElementById('heroKicker').textContent = ANGLES[angulo].kicker;
         document.getElementById('heroTitle').textContent = ANGLES[angulo].title;
         document.getElementById('heroDesc').textContent = ANGLES[angulo].desc;
+      }
+
+      if (isGenericMode) {
+        document.getElementById('step2Tech').classList.add('hidden');
+        document.getElementById('step2Generic').classList.remove('hidden');
+        document.getElementById('step2Kicker').textContent = '02 · Sistemas a Acompanhar';
+        document.getElementById('step2Title').textContent = 'Que sistemas técnicos pretende manter acompanhados?';
+        document.getElementById('step2Desc').textContent = 'Pode selecionar um ou vários sistemas. Todos os planos incluem manutenção preventiva programada.';
+
+        document.getElementById('step3Tech').classList.add('hidden');
+        document.getElementById('step3Generic').classList.remove('hidden');
+        document.getElementById('step3Kicker').textContent = '03 · Principal Objetivo';
+        document.getElementById('step3Title').textContent = 'Qual é o seu principal objetivo com a manutenção técnica?';
+        document.getElementById('step3Desc').textContent = 'Esta resposta ajuda-nos a ajustar as visitas programadas e o tipo de relatório incluído.';
+
+        document.getElementById('step4Tech').classList.add('hidden');
+        document.getElementById('step4Generic').classList.remove('hidden');
+        document.getElementById('step4Kicker').textContent = '04 · Dimensão e Acompanhamento';
+        document.getElementById('step4Title').textContent = 'Qual é a dimensão e necessidade de acompanhamento do seu espaço?';
+        document.getElementById('step4Desc').textContent = 'Selecione o porte que melhor descreve a sua instalação para recomendarmos a bolsa mensal certa.';
+
+        document.getElementById('gateBadge1').textContent = '✓ Sistemas selecionados';
+        document.getElementById('gateBadge2').textContent = '✓ Dimensão avaliada';
+        document.getElementById('gateBadge3').textContent = '✓ Plano preventivo pronto';
       }
 
       const PLANS = {
@@ -1257,6 +1376,9 @@
         symptomPoints: 0,
         sla: '',
         slaPoints: 0,
+        goal: '',
+        genericSize: '',
+        genericHours: '6h/mês',
         recommendedKey: 'preventivo',
         selectedTier: 'preventivo',
         billing: 'mensal',
@@ -1301,12 +1423,17 @@
       }
 
       function computeRiskScore() {
+        if (isGenericMode) {
+          const raw = state.sectorScore + Math.min(34, state.symptomPoints) + state.slaPoints + 12;
+          return Math.max(40, Math.min(98, raw));
+        }
         const hourlyPts = Math.min(24, Math.round(state.hourlyCost / 50));
         const raw = state.sectorScore + Math.min(34, state.symptomPoints) + state.slaPoints + hourlyPts;
         return Math.max(18, Math.min(96, raw));
       }
 
       function getRecommendedTierKey(score) {
+        if (isGenericMode) return state.recommendedKey || 'preventivo';
         if (state.recommendedKey === 'total' || score >= 74 || state.hourlyCost >= 700) return 'total';
         if (state.recommendedKey === 'essencial' && score < 52 && state.hourlyCost < 260) return 'essencial';
         return 'preventivo';
@@ -1315,8 +1442,8 @@
       function canAdvance() {
         if (state.step === 1) return Boolean(state.sector);
         if (state.step === 2) return state.symptoms.length > 0;
-        if (state.step === 3) return Boolean(state.sla);
-        if (state.step === 4) return state.hourlyCost >= 80;
+        if (state.step === 3) return isGenericMode ? Boolean(state.goal) : Boolean(state.sla);
+        if (state.step === 4) return isGenericMode ? Boolean(state.genericSize) : state.hourlyCost >= 80;
         if (state.step === 5) return Boolean(state.concelho);
         return false;
       }
@@ -1367,16 +1494,18 @@
       function buildWhatsappMessage({ name, company, phone, email, score, loss, plan }) {
         const priceLabel = state.billing === 'mensal' ? `${plan.monthly}/mês + IVA` : `${plan.annual}/ano + IVA (-2 meses)`;
         const originTag = utmContent || (angulo !== 'padrao' ? angulo : '');
+        const ctx = buildDiagnosticContext();
         return [
-          'Olá equipa ObeliscoCare! Concluí a Auditoria Técnica (45s):',
+          'Olá equipa ObeliscoCare! Concluí a Avaliação Preventiva:',
           company ? `• Empresa/Espaço: ${company}` : null,
           name ? `• Responsável: ${name}` : null,
           phone ? `• Telefone: ${phone}` : null,
           email ? `• E-mail: ${email}` : null,
           state.sector ? `• Setor: ${state.sector}${state.concelho ? ' (' + state.concelho + ')' : ''}` : null,
-          `• Índice de Risco: ${score}/100`,
-          `• Prejuízo est. 1 paragem (4h): ${formatEur(loss)}`,
-          state.sla ? `• SLA desejado: até ${state.sla}` : null,
+          isGenericMode ? `• Sistemas: ${ctx.symptomsText}` : `• Índice de Risco: ${score}/100`,
+          isGenericMode && state.goal ? `• Objetivo: ${state.goal}` : null,
+          isGenericMode && state.genericSize ? `• Porte: ${state.genericSize} (${state.genericHours})` : `• Prejuízo est. paragem (4h): ${formatEur(loss)}`,
+          state.sla ? `• SLA incluído: até ${state.sla}` : null,
           `• Plano selecionado: ${plan.name} — ${priceLabel} (${plan.daily})`,
           originTag ? `• Origem: ${originTag}` : null,
           'Gostaria de ativar este plano / agendar a avaliação técnica.'
@@ -1393,15 +1522,18 @@
           _template: 'table',
           _captcha: 'false',
           origem: origem,
+          modo_quiz: isGenericMode ? 'Genérico Preventivo' : 'Diagnóstico Técnico',
           nome: info.nome || 'Não preenchido',
           empresa: info.empresa || 'Não preenchida',
           telefone: info.telefone || 'Não preenchido',
           email: info.email || 'Não preenchido',
           setor: info.setor || state.sector || 'Não indicado',
           concelho: info.concelho || state.concelho || 'Grande Lisboa',
-          sintomas: info.sintomas,
-          indice_risco: String(info.indice_risco) + '/100',
-          prejuizo_paragem_4h: formatEur(info.prejuizo_paragem_4h),
+          sistemas_ou_sintomas: info.sintomas,
+          objetivo: state.goal || '-',
+          porte_selecionado: state.genericSize ? `${state.genericSize} (${state.genericHours})` : '-',
+          indice_risco: isGenericMode ? 'Preventivo' : String(info.indice_risco) + '/100',
+          prejuizo_paragem_4h: isGenericMode ? '-' : formatEur(info.prejuizo_paragem_4h),
           sla_desejado: state.sla || 'Não indicado',
           plano_recomendado: info.plano_recomendado,
           valor_mensal_eur: String(info.valor_mensal_eur) + ' € + IVA',
@@ -1445,19 +1577,19 @@
         });
       });
 
-      document.querySelectorAll('#step-2 .opt-btn').forEach(btn => {
+      document.querySelectorAll('#step2Tech .opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const sym = btn.dataset.symptom;
           if (sym === 'none') {
-            document.querySelectorAll('#step-2 .opt-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('#step2Tech .opt-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             state.symptoms = ['none'];
             state.symptomPoints = 0;
           } else {
-            const noneBtn = document.querySelector('#step-2 .opt-btn[data-symptom="none"]');
+            const noneBtn = document.querySelector('#step2Tech .opt-btn[data-symptom="none"]');
             if (noneBtn) noneBtn.classList.remove('selected');
             btn.classList.toggle('selected');
-            const selected = Array.from(document.querySelectorAll('#step-2 .opt-btn.selected')).filter(b => b.dataset.symptom !== 'none');
+            const selected = Array.from(document.querySelectorAll('#step2Tech .opt-btn.selected')).filter(b => b.dataset.symptom !== 'none');
             state.symptoms = selected.map(b => b.dataset.symptom);
             state.symptomPoints = selected.reduce((acc, b) => acc + Number(b.dataset.points), 0);
           }
@@ -1465,13 +1597,45 @@
         });
       });
 
-      document.querySelectorAll('#step-3 .opt-btn').forEach(btn => {
+      document.querySelectorAll('#step2Generic .opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#step-3 .opt-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.toggle('selected');
+          const selected = Array.from(document.querySelectorAll('#step2Generic .opt-btn.selected'));
+          state.symptoms = selected.map(b => b.dataset.system);
+          state.symptomPoints = selected.reduce((acc, b) => acc + Number(b.dataset.points), 0);
+          renderStep();
+        });
+      });
+
+      document.querySelectorAll('#step3Tech .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#step3Tech .opt-btn').forEach(b => b.classList.remove('selected'));
           btn.classList.add('selected');
           state.sla = btn.dataset.sla;
           state.slaPoints = Number(btn.dataset.points);
           state.recommendedKey = btn.dataset.rec;
+          renderStep();
+        });
+      });
+
+      document.querySelectorAll('#step3Generic .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#step3Generic .opt-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.goal = btn.dataset.goal;
+          state.slaPoints = Number(btn.dataset.points);
+          renderStep();
+        });
+      });
+
+      document.querySelectorAll('#step4Generic .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#step4Generic .opt-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.genericSize = btn.dataset.size;
+          state.genericHours = btn.dataset.hours;
+          state.recommendedKey = btn.dataset.rec;
+          state.sla = btn.dataset.sla;
           renderStep();
         });
       });
@@ -1663,36 +1827,79 @@
 
         const arc = document.getElementById('gaugeArc');
         const arcLen = 251.3;
-        const offset = arcLen - (arcLen * (score / 100));
-        let strokeColor = '#22c55e';
-        let riskLabel = 'Risco Moderado';
-        if (score >= 70) {
-          strokeColor = '#ef4444';
-          riskLabel = 'Risco Crítico';
-        } else if (score >= 45) {
-          strokeColor = '#facc15';
-          riskLabel = 'Risco Elevado';
-        }
-        arc.setAttribute('stroke', strokeColor);
-        requestAnimationFrame(() => {
-          arc.style.strokeDashoffset = offset.toFixed(1);
-        });
-
-        document.getElementById('riskScoreText').textContent = score + ' / 100';
-        const levelEl = document.getElementById('riskLevelText');
-        levelEl.textContent = riskLabel;
-        levelEl.style.color = strokeColor;
-
-        document.getElementById('resultHeadline').textContent = `${state.sector} · ${state.concelho}`;
-        document.getElementById('resultSummary').textContent =
-          `Com impacto de ${formatEur(state.hourlyCost)}/h e necessidade de resposta até ${state.sla}, o plano ${PLANS[recKey].name} protege a sua operação por ${PLANS[recKey].daily} (+ IVA) — uma fração do prejuízo estimado de ${formatEur(loss)} numa única paragem.`;
-
-        document.getElementById('kpiRisk').textContent = score + ' / 100';
-        document.getElementById('kpiRisk').style.color = strokeColor;
-        document.getElementById('kpiRiskSub').textContent = riskLabel;
-        document.getElementById('kpiLoss').textContent = formatEur(loss);
-
         const activePlan = PLANS[state.selectedTier];
+        const kpiRiskLabel = document.getElementById('kpiRiskLabel');
+        const kpiRisk = document.getElementById('kpiRisk');
+        const kpiRiskSub = document.getElementById('kpiRiskSub');
+        const kpiLossLabel = document.getElementById('kpiLossLabel');
+        const kpiLoss = document.getElementById('kpiLoss');
+        const kpiLossSub = document.getElementById('kpiLossSub');
+        const findingsTitle = document.getElementById('findingsTitle');
+
+        if (isGenericMode) {
+          const offset = arcLen * 0.12;
+          arc.setAttribute('stroke', '#22c55e');
+          requestAnimationFrame(() => {
+            arc.style.strokeDashoffset = offset.toFixed(1);
+          });
+          document.getElementById('riskScoreText').textContent = '100%';
+          const levelEl = document.getElementById('riskLevelText');
+          levelEl.textContent = 'Aderência Preventiva';
+          levelEl.style.color = '#22c55e';
+
+          document.getElementById('resultHeadline').textContent = `${state.sector} · ${state.concelho}`;
+          document.getElementById('resultSummary').textContent =
+            `Para o perfil selecionado (${state.genericSize || activePlan.name}) com foco em "${state.goal || 'manutenção preventiva'}", o plano ${activePlan.name} oferece cobertura programada na Grande Lisboa por ${activePlan.daily} (+ IVA).`;
+
+          kpiRiskLabel.textContent = 'Plano Recomendado';
+          kpiRisk.textContent = activePlan.name;
+          kpiRisk.style.color = '#22c55e';
+          kpiRiskSub.textContent = `SLA até ${state.sla || '24h'} úteis · Deslocação 0 €`;
+
+          kpiLossLabel.textContent = 'Bolsa Mensal Incluída';
+          kpiLoss.textContent = state.genericHours || '6h/mês';
+          kpiLoss.style.color = '#fafafa';
+          kpiLossSub.textContent = 'Visitas preventivas programadas';
+
+          findingsTitle.textContent = 'Sistemas & Objetivos Selecionados';
+        } else {
+          const offset = arcLen - (arcLen * (score / 100));
+          let strokeColor = '#22c55e';
+          let riskLabel = 'Risco Moderado';
+          if (score >= 70) {
+            strokeColor = '#ef4444';
+            riskLabel = 'Risco Crítico';
+          } else if (score >= 45) {
+            strokeColor = '#facc15';
+            riskLabel = 'Risco Elevado';
+          }
+          arc.setAttribute('stroke', strokeColor);
+          requestAnimationFrame(() => {
+            arc.style.strokeDashoffset = offset.toFixed(1);
+          });
+
+          document.getElementById('riskScoreText').textContent = score + ' / 100';
+          const levelEl = document.getElementById('riskLevelText');
+          levelEl.textContent = riskLabel;
+          levelEl.style.color = strokeColor;
+
+          document.getElementById('resultHeadline').textContent = `${state.sector} · ${state.concelho}`;
+          document.getElementById('resultSummary').textContent =
+            `Com impacto de ${formatEur(state.hourlyCost)}/h e necessidade de resposta até ${state.sla}, o plano ${PLANS[recKey].name} protege a sua operação por ${PLANS[recKey].daily} (+ IVA) — uma fração do prejuízo estimado de ${formatEur(loss)} numa paragem não planeada.`;
+
+          kpiRiskLabel.textContent = 'Índice de Risco';
+          kpiRisk.textContent = score + ' / 100';
+          kpiRisk.style.color = strokeColor;
+          kpiRiskSub.textContent = riskLabel;
+
+          kpiLossLabel.textContent = 'Prejuízo Est. de 1 Paragem';
+          kpiLoss.textContent = formatEur(loss);
+          kpiLoss.style.color = 'var(--error)';
+          kpiLossSub.textContent = 'Paragem não planeada (4h)';
+
+          findingsTitle.textContent = 'Pontos de Atenção Detetados';
+        }
+
         document.getElementById('kpiDaily').textContent = activePlan.daily;
         document.getElementById('kpiDailySub').textContent = `Plano ${activePlan.name} (+ IVA)`;
 
@@ -1700,7 +1907,19 @@
         const findingsList = document.getElementById('findingsList');
         findingsList.innerHTML = '';
         const realSymptoms = state.symptoms.filter(s => s !== 'none');
-        if (realSymptoms.length === 0) {
+        if (isGenericMode) {
+          findingsBox.classList.add('healthy');
+          if (state.goal) {
+            const liGoal = document.createElement('li');
+            liGoal.textContent = 'Objetivo principal: ' + state.goal;
+            findingsList.appendChild(liGoal);
+          }
+          realSymptoms.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = 'Sistema incluído: ' + item;
+            findingsList.appendChild(li);
+          });
+        } else if (realSymptoms.length === 0) {
           findingsBox.classList.add('healthy');
           const li = document.createElement('li');
           li.textContent = 'Sem anomalias críticas reportadas — recomendado regime preventivo programado para manter continuidade e histórico técnico auditável.';
